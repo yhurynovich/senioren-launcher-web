@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senioren Launcher — A simple, safe phone · Un téléphone simple et sûr</title>
+  <meta name="description" content="A free, private, simple phone for the people you love. Un téléphone simple, gratuit et respectueux de la vie privée pour ceux que vous aimez.">
+  <link rel="canonical" href="{{site.url}}/">
+  <link rel="alternate" hreflang="en" href="{{site.url}}/en/">
+  <link rel="alternate" hreflang="fr" href="{{site.url}}/fr/">
+  <link rel="alternate" hreflang="x-default" href="{{site.url}}/">
+  <link rel="icon" href="{{asset:icon.svg}}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{asset:style.css}}">
+  <script>
+    // Send visitors straight to their language; the links below stay for everyone else.
+    (function () {
+      var langs = navigator.languages || [navigator.language || 'en'];
+      var fr = String(langs[0] || '').toLowerCase().indexOf('fr') === 0;
+      location.replace('{{site.base}}/' + (fr ? 'fr' : 'en') + '/');
+    })();
+  </script>
+</head>
+<body>
+  <main class="section">
+    <div class="wrap prose center">
+      <p><img src="{{asset:icon.svg}}" alt="" width="72" height="72"></p>
+      <h1>Senioren Launcher</h1>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="{{site.base}}/en/" hreflang="en">English</a>
+        <a class="btn btn-primary" href="{{site.base}}/fr/" hreflang="fr" lang="fr">Français</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

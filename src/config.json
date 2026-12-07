@@ -1,0 +1,27 @@
+{
+  "siteUrl": "https://yhurynovich.github.io/senioren-launcher-web",
+  "customDomain": "seniorenlauncher.hitechmaster.net",
+  "contactEmail": "seniorenlauncher@hitechmaster.net",
+  "links": {
+    "paypal": "https://www.paypal.com/ncp/payment/U42MC9YY623QA",
+    "openCollective": "",
+    "githubSponsors": "",
+    "launcherRepo": "https://github.com/yhurynovich/senioren-launcher-ru",
+    "launcherDownload": "https://github.com/yhurynovich/senioren-launcher-ru/releases/latest",
+    "nannyRepo": "https://github.com/yhurynovich/senioren-launcher-nanny",
+    "nannyDownload": "https://github.com/yhurynovich/senioren-launcher-nanny/releases/latest",
+    "websiteRepo": "https://github.com/yhurynovich/senioren-launcher-web",
+    "issues": "https://github.com/yhurynovich/senioren-launcher-ru/issues",
+    "appPrivacy": "https://github.com/yhurynovich/senioren-launcher-ru/blob/main/PRIVACY_EN.md",
+    "commands": "https://github.com/yhurynovich/senioren-launcher-ru/blob/main/COMMANDS.md",
+    "caregiverGuide": "https://github.com/yhurynovich/senioren-launcher-ru/blob/main/DOCS_ADMIN.md",
+    "originalAuthor": "https://github.com/cma58",
+    "originalLauncher": "https://github.com/cma58/senioren-launcher",
+    "originalNanny": "https://github.com/cma58/SeniorenBeheerder",
+    "maintainer": "https://github.com/yhurynovich"
+  },
+  "forms": {
+    "setupHelp": "",
+    "organizations": ""
+  }
+}

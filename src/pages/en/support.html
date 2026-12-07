@@ -1,0 +1,69 @@
+---
+id: support
+slug: support
+title: Support the project
+description: Senioren Launcher is free, with no ads and no subscription. Donations pay for French review, testing on North American phones, app-store listings and help for families.
+---
+<section class="page-head">
+  <div class="wrap prose">
+    <span class="eyebrow">Support us</span>
+    <h1>Help keep it free</h1>
+    <p class="lead">Senioren Launcher has no ads, sells no data and charges no subscription. That's exactly why it depends on people like you.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1.5rem">
+  <div class="wrap grid-3">
+    <div class="card">
+      <h2 style="font-size:1.4rem">Give once</h2>
+      <p>Any amount helps. Secure payment through PayPal, with a card or a PayPal account.</p>
+      <a class="btn btn-primary" href="{{links.paypal}}">Donate with PayPal</a>
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.4rem">Give monthly</h2>
+      {{#if links.openCollective}}
+      <p>A few dollars a month lets us plan ahead. Every donation and expense is public.</p>
+      <a class="btn btn-primary" href="{{links.openCollective}}">Give on Open Collective</a>
+      {{else}}
+      <p>We're opening an Open Collective, where every donation and every expense will be public. Until then, PayPal is the way to give.</p>
+      {{/if}}
+      {{#if links.githubSponsors}}<p style="margin-top:1rem"><a href="{{links.githubSponsors}}">Sponsor on GitHub</a></p>{{/if}}
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.4rem">Give your time</h2>
+      <p>Native French speaker? Review our French. Have an Android phone? Test and report problems. Developer? The code is open.</p>
+      <a class="btn btn-secondary" href="{{links.issues}}">Get involved</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Where your money goes</h2>
+      <ol class="goal-list">
+        <li><div><strong>Real French, for Quebec.</strong> A native Québécois review of the app, the guides and this site.</div></li>
+        <li><div><strong>English and French commands.</strong> <code>#WHERE</code> instead of <code>#WAAR</code>, plus English and French screenshots and a short demo video.</div></li>
+        <li><div><strong>Testing on phones sold here.</strong> Common Samsung, Motorola and Pixel models, so it works the day your parent needs it.</div></li>
+        <li><div><strong>Google Play and F-Droid.</strong> Easier, safer installation for families.</div></li>
+        <li><div><strong>Fair pay for the people who build it</strong>, including the project's original author.</div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Transparency</h3>
+      <p>PayPal donations currently go to the project's maintainer, Yury, and are used only for the goals on this page. We are moving donations to an Open Collective, where everyone can see every dollar in and out.</p>
+      <p>Senioren Launcher is not a registered charity, so donations are not tax-deductible and we can't issue tax receipts.</p>
+      <p class="small muted">Questions about donations? <a href="{{links.contact}}">Contact us</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose center">
+    <h2>No money to spare? Spread the word.</h2>
+    <p>Tell a family group chat, your parent's seniors' centre or your local library. Most families who need a simpler phone have never heard of us.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-secondary" href="{{url:organizations}}">For organizations</a>
+    </div>
+  </div>
+</section>

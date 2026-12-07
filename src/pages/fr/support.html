@@ -1,0 +1,69 @@
+---
+id: support
+slug: soutenir
+title: Soutenir le projet
+description: Senioren Launcher est gratuit, sans publicité ni abonnement. Les dons financent la révision du français, les essais sur des téléphones nord-américains, la publication dans les boutiques et l'aide aux familles.
+---
+<section class="page-head">
+  <div class="wrap prose">
+    <span class="eyebrow">Nous soutenir</span>
+    <h1>Aidez-nous à rester gratuits</h1>
+    <p class="lead">Senioren Launcher n'affiche aucune publicité, ne vend aucune donnée et ne demande aucun abonnement. C'est justement pour ça qu'il compte sur des gens comme vous.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1.5rem">
+  <div class="wrap grid-3">
+    <div class="card">
+      <h2 style="font-size:1.4rem">Donner une fois</h2>
+      <p>Chaque montant compte. Paiement sécurisé par PayPal, avec une carte ou un compte PayPal.</p>
+      <a class="btn btn-primary" href="{{links.paypal}}">Donner avec PayPal</a>
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.4rem">Donner chaque mois</h2>
+      {{#if links.openCollective}}
+      <p>Quelques dollars par mois nous permettent de planifier. Chaque don et chaque dépense sont publics.</p>
+      <a class="btn btn-primary" href="{{links.openCollective}}">Donner sur Open Collective</a>
+      {{else}}
+      <p>Nous ouvrons un Open Collective, où chaque don et chaque dépense seront publics. D'ici là, PayPal est la façon de donner.</p>
+      {{/if}}
+      {{#if links.githubSponsors}}<p style="margin-top:1rem"><a href="{{links.githubSponsors}}">Commanditer sur GitHub</a></p>{{/if}}
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.4rem">Donner de votre temps</h2>
+      <p>Francophone? Révisez notre français. Vous avez un téléphone Android? Faites des essais et signalez les problèmes. Développeur ou développeuse? Le code est ouvert.</p>
+      <a class="btn btn-secondary" href="{{links.issues}}">Participer</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>À quoi sert votre argent</h2>
+      <ol class="goal-list">
+        <li><div><strong>Un vrai français, pour le Québec.</strong> Une révision par des locuteurs québécois de l'application, des guides et de ce site.</div></li>
+        <li><div><strong>Des commandes en français et en anglais.</strong> <code>#OU</code> plutôt que <code>#WAAR</code>, ainsi que des captures d'écran en français et en anglais et une courte vidéo de démonstration.</div></li>
+        <li><div><strong>Des essais sur les téléphones vendus ici.</strong> Les modèles Samsung, Motorola et Pixel courants, pour que tout fonctionne le jour où votre parent en a besoin.</div></li>
+        <li><div><strong>Google Play et F-Droid.</strong> Une installation plus simple et plus sûre pour les familles.</div></li>
+        <li><div><strong>Une rémunération juste pour ceux qui le construisent</strong>, y compris l'auteur original du projet.</div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Transparence</h3>
+      <p>Les dons PayPal vont pour l'instant au responsable du projet, Yury, et servent uniquement aux objectifs de cette page. Nous transférons les dons vers un Open Collective, où chacun pourra voir chaque dollar reçu et dépensé.</p>
+      <p>Senioren Launcher n'est pas un organisme de bienfaisance enregistré : les dons ne sont pas déductibles d'impôt et nous ne pouvons pas émettre de reçus fiscaux.</p>
+      <p class="small muted">Des questions sur les dons? <a href="{{links.contact}}">Écrivez-nous</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose center">
+    <h2>Pas d'argent à donner? Faites passer le mot.</h2>
+    <p>Parlez-en dans le groupe de discussion de la famille, au centre communautaire pour aînés de votre parent ou à votre bibliothèque. La plupart des familles qui ont besoin d'un téléphone plus simple n'ont jamais entendu parler de nous.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-secondary" href="{{url:organizations}}">Pour les organismes</a>
+    </div>
+  </div>
+</section>
