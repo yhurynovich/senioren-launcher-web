@@ -1,6 +1,6 @@
 # Senioren Launcher website
 
-The bilingual (English / French) website for [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru) and [Senioren Launcher Nanny](https://github.com/yhurynovich/senioren-launcher-nanny), aimed at families and organizations in Canada and the United States. The fundraising strategy behind it is in [FUNDRAISING_PLAN.md](FUNDRAISING_PLAN.md).
+The bilingual (English / French) website for [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru) and [Senioren Launcher Nanny](https://github.com/yhurynovich/senioren-launcher-nanny), aimed at families and organizations in Canada and the United States.
 
 Senioren Launcher was created by Amine ([cma58](https://github.com/cma58)); see the About page.
 
