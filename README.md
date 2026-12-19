@@ -47,8 +47,10 @@ To move to another domain, change `customDomain` and the DNS record. Leave `cust
 
 | In `src/config.json` | What it does when empty |
 |---|---|
-| `contactEmail` | Contact links fall back to GitHub issues |
-| `forms.setupHelp`, `forms.organizations` | Fall back to email, then GitHub issues |
+| `contactEmail` | The contact page sends visitors to GitHub issues instead |
+| `forms.setupHelp`, `forms.organizations` | "Ask for setup help" and "Contact us about a pilot" lead to the contact page |
+
+Contact links lead to the contact page, not to a `mailto:` link, because many visitors have no email app: the page shows the address with a copy button, and links that open a new message in Gmail, Outlook.com or Yahoo Mail.
 | `links.openCollective` | The "Give monthly" card says it's coming soon |
 | `links.githubSponsors` | The GitHub Sponsors link is hidden |
 

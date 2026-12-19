@@ -1,0 +1,98 @@
+---
+id: contact
+slug: contact
+title: Contact us
+description: Write to the Senioren Launcher team in English or French. Copy our email address, or write to us from Gmail, Outlook.com or Yahoo Mail in your web browser.
+---
+<section class="page-head">
+  <div class="wrap prose">
+    <span class="eyebrow">Contact</span>
+    <h1>Contact us</h1>
+    <p class="lead">A question, help with the setup, a pilot, or just hello: write to us in English or French. A real person reads every message.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem">
+  <div class="wrap prose">
+    {{#if config.contactEmail}}
+    <div class="card contact-card">
+      <h2 class="contact-label">Our email address</h2>
+      <p class="contact-address">{{email.address}}</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" hidden data-copy="{{email.address}}" data-done="Address copied. Paste it into the “To” box of a new email." data-fail="Couldn't copy. Select the address above and copy it yourself.">Copy the address</button>
+        <a class="btn btn-secondary" href="{{email.mailto}}">Open my email app</a>
+      </div>
+      <p class="copy-status" role="status"></p>
+      <h3>Do you read your email in a web browser?</h3>
+      <p>Write to us straight from your account: <a href="{{email.gmail}}">Gmail</a>, <a href="{{email.outlook}}">Outlook.com or Hotmail</a>, or <a href="{{email.yahoo}}">Yahoo Mail</a>.</p>
+      <p class="small muted">If nothing happens when you click “Open my email app”, your device has no email app set up. Copy the address above and paste it into a new message wherever you usually read your email.</p>
+    </div>
+    {{else}}
+    <div class="card">
+      <p>For now, the best way to reach us is on GitHub, where you can write to us with a free account.</p>
+      <a class="btn btn-primary" href="{{links.issues}}">Write to us on GitHub</a>
+    </div>
+    {{/if}}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>What to tell us</h2>
+    <p class="lead">A few details help us answer you in one reply.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Setup help</h3>
+        <p>The phone's make and model, who will use it, and whether you'd like us to walk you through the setup on a video call.</p>
+      </div>
+      <div class="card">
+        <h3>Organizations and pilots</h3>
+        <p>Your organization, the people you serve, roughly how many phones, and a good time to talk.</p>
+        <p><a href="{{url:organizations}}">What a pilot includes</a></p>
+      </div>
+      <div class="card">
+        <h3>Problems and ideas</h3>
+        <p>What you did, what you expected and what happened, with the phone model and the app version if you know it.</p>
+        <p class="small">Have a GitHub account? You can also <a href="{{links.issues}}">open an issue</a> that everyone can follow.</p>
+      </div>
+      <div class="card">
+        <h3>Helping out</h3>
+        <p>Native French speaker, tester or developer? Tell us how you'd like to help.</p>
+      </div>
+      <div class="card">
+        <h3>Donations</h3>
+        <p>Questions about a donation, or about how the money is used.</p>
+        <p><a href="{{url:support}}">Where your money goes</a></p>
+      </div>
+      <div class="card">
+        <h3>Privacy</h3>
+        <p>Ask to see, correct or delete anything you've sent us.</p>
+        <p><a href="{{url:privacy}}">Our privacy policy</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div class="notice">
+      <p><strong>Not for emergencies.</strong> Nobody watches this inbox around the clock. In an emergency, call 911.</p>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">We will never ask you for a password, your Senioren Launcher PIN or a card number. If someone does in our name, don't answer.</p>
+  </div>
+</section>
+
+<script>
+  // Show the copy button only where the browser can copy, and say whether it worked.
+  (function () {
+    var button = document.querySelector('[data-copy]');
+    if (!button || !navigator.clipboard) return;
+    var status = document.querySelector('.copy-status');
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(button.dataset.copy).then(
+        function () { status.textContent = button.dataset.done; },
+        function () { status.textContent = button.dataset.fail; });
+    });
+  })();
+</script>

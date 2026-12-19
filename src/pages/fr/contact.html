@@ -1,0 +1,98 @@
+---
+id: contact
+slug: nous-joindre
+title: Nous joindre
+description: Écrivez à l'équipe de Senioren Launcher en français ou en anglais. Copiez notre adresse courriel, ou écrivez-nous depuis Gmail, Outlook.com ou Yahoo Mail dans votre navigateur.
+---
+<section class="page-head">
+  <div class="wrap prose">
+    <span class="eyebrow">Nous joindre</span>
+    <h1>Nous joindre</h1>
+    <p class="lead">Une question, de l'aide pour la configuration, un projet pilote ou simplement un bonjour : écrivez-nous en français ou en anglais. Une vraie personne lit chaque message.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem">
+  <div class="wrap prose">
+    {{#if config.contactEmail}}
+    <div class="card contact-card">
+      <h2 class="contact-label">Notre adresse courriel</h2>
+      <p class="contact-address">{{email.address}}</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" hidden data-copy="{{email.address}}" data-done="Adresse copiée. Collez-la dans le champ « À » d'un nouveau courriel." data-fail="La copie n'a pas fonctionné. Sélectionnez l'adresse ci-dessus et copiez-la vous-même.">Copier l'adresse</button>
+        <a class="btn btn-secondary" href="{{email.mailto}}">Ouvrir mon application de courriel</a>
+      </div>
+      <p class="copy-status" role="status"></p>
+      <h3>Vous lisez vos courriels dans un navigateur?</h3>
+      <p>Écrivez-nous directement depuis votre compte : <a href="{{email.gmail}}">Gmail</a>, <a href="{{email.outlook}}">Outlook.com ou Hotmail</a>, ou <a href="{{email.yahoo}}">Yahoo Mail</a>.</p>
+      <p class="small muted">Si rien ne se passe quand vous cliquez sur « Ouvrir mon application de courriel », c'est qu'aucune application de courriel n'est configurée sur votre appareil. Copiez l'adresse ci-dessus et collez-la dans un nouveau message, là où vous lisez habituellement vos courriels.</p>
+    </div>
+    {{else}}
+    <div class="card">
+      <p>Pour l'instant, le meilleur moyen de nous joindre est GitHub, où vous pouvez nous écrire avec un compte gratuit.</p>
+      <a class="btn btn-primary" href="{{links.issues}}">Nous écrire sur GitHub</a>
+    </div>
+    {{/if}}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <h2>Ce qu'il faut nous dire</h2>
+    <p class="lead">Quelques détails nous aident à vous répondre du premier coup.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Aide à la configuration</h3>
+        <p>La marque et le modèle du téléphone, la personne qui va l'utiliser, et si vous aimeriez qu'on vous accompagne par appel vidéo.</p>
+      </div>
+      <div class="card">
+        <h3>Organismes et projets pilotes</h3>
+        <p>Votre organisme, les personnes que vous servez, le nombre approximatif de téléphones et un bon moment pour discuter.</p>
+        <p><a href="{{url:organizations}}">Ce que comprend un projet pilote</a></p>
+      </div>
+      <div class="card">
+        <h3>Problèmes et idées</h3>
+        <p>Ce que vous avez fait, ce à quoi vous vous attendiez et ce qui s'est passé, avec le modèle du téléphone et la version de l'application si vous la connaissez.</p>
+        <p class="small">Vous avez un compte GitHub? Vous pouvez aussi <a href="{{links.issues}}">ouvrir un billet</a> que tout le monde peut suivre.</p>
+      </div>
+      <div class="card">
+        <h3>Donner un coup de main</h3>
+        <p>Vous avez le français comme langue maternelle, vous pouvez faire des essais ou vous êtes développeur? Dites-nous comment vous aimeriez aider.</p>
+      </div>
+      <div class="card">
+        <h3>Dons</h3>
+        <p>Une question sur un don, ou sur l'utilisation de l'argent.</p>
+        <p><a href="{{url:support}}">À quoi sert votre argent</a></p>
+      </div>
+      <div class="card">
+        <h3>Confidentialité</h3>
+        <p>Demandez à consulter, corriger ou supprimer ce que vous nous avez envoyé.</p>
+        <p><a href="{{url:privacy}}">Notre politique de confidentialité</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <div class="notice">
+      <p><strong>Pas pour les urgences.</strong> Personne ne surveille cette boîte de courriel en tout temps. En cas d'urgence, composez le 911.</p>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">Nous ne vous demanderons jamais un mot de passe, votre NIP Senioren Launcher ou un numéro de carte. Si quelqu'un le fait en notre nom, ne répondez pas.</p>
+  </div>
+</section>
+
+<script>
+  // Show the copy button only where the browser can copy, and say whether it worked.
+  (function () {
+    var button = document.querySelector('[data-copy]');
+    if (!button || !navigator.clipboard) return;
+    var status = document.querySelector('.copy-status');
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(button.dataset.copy).then(
+        function () { status.textContent = button.dataset.done; },
+        function () { status.textContent = button.dataset.fail; });
+    });
+  })();
+</script>

@@ -18,14 +18,20 @@ const config = JSON.parse(fs.readFileSync(path.join(src, 'config.json'), 'utf8')
 const siteUrl = (config.customDomain ? `https://${config.customDomain}` : config.siteUrl).replace(/\/$/, '');
 const base = new URL(siteUrl).pathname.replace(/\/$/, '');
 
-// Where forms and questions go: a form if one is set, otherwise email, otherwise GitHub issues.
-const mail = (subject) => config.contactEmail ? `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}` : '';
-const links = {
-  ...config.links,
-  setupHelp: config.forms.setupHelp || mail('Setup help / Aide à la configuration') || config.links.issues,
-  orgContact: config.forms.organizations || mail('Organizations / Organismes') || config.links.issues,
-  contact: mail('Senioren Launcher') || config.links.issues,
-};
+const links = { ...config.links };
+
+// The contact page shows the address as text and offers several ways to write, because many
+// visitors have no email app and a mailto: link does nothing for them. The links go into
+// href attributes as they are, so their & are written &amp;.
+const to = encodeURIComponent(config.contactEmail);
+const subject = encodeURIComponent('Senioren Launcher');
+const email = config.contactEmail ? {
+  address: config.contactEmail,
+  mailto: `mailto:${config.contactEmail}?subject=${subject}`,
+  gmail: `https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${to}&amp;su=${subject}`,
+  outlook: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&amp;subject=${subject}`,
+  yahoo: `https://compose.mail.yahoo.com/?to=${to}&amp;subject=${subject}`,
+} : { address: '', mailto: '', gmail: '', outlook: '', yahoo: '' };
 
 // ---------- pages ----------
 function readPage(file) {
@@ -99,7 +105,13 @@ for (const lang of LANGS) {
   const t = JSON.parse(fs.readFileSync(path.join(src, 'strings', `${lang}.json`), 'utf8'));
   for (const id of ids) {
     const page = pages[lang][id];
-    const ctx = { lang, t, links, config, site: { url: siteUrl, base }, page: { ...page, title: esc(page.title), description: esc(page.description) } };
+    // Setup help and pilot requests use a form when one is set, otherwise the contact page.
+    const pageLinks = {
+      ...links,
+      setupHelp: config.forms.setupHelp || url(lang, 'contact'),
+      orgContact: config.forms.organizations || url(lang, 'contact'),
+    };
+    const ctx = { lang, t, links: pageLinks, email, config, site: { url: siteUrl, base }, page: { ...page, title: esc(page.title), description: esc(page.description) } };
     const where = `${lang}/${id}`;
     const navLabel = (n) => t['nav' + n[0].toUpperCase() + n.slice(1)];
     const nav = NAV.map(n => `<li><a href="${url(lang, n)}"${n === id ? ' aria-current="page"' : ''}>${esc(navLabel(n))}</a></li>`).join('\n          ');

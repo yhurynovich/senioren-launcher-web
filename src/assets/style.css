@@ -180,6 +180,16 @@ code { font-family: ui-monospace, Consolas, monospace; background: #eef1f6; padd
 .roadmap .card h3 { display: flex; align-items: center; gap: 0.5rem; }
 .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; }
 
+/* ---------- contact ---------- */
+[hidden] { display: none !important; }
+.contact-label { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; }
+.contact-address {
+  font-size: clamp(1.3rem, 4.5vw, 1.9rem); font-weight: 700; color: var(--ink); margin: 0;
+  overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; /* one click selects it all */
+}
+.contact-card .btn-row { margin-top: 1rem; }
+.copy-status { min-height: 1.6em; margin: 0.6rem 0 1.25rem; color: var(--green); font-weight: 600; }
+
 /* ---------- footer ---------- */
 .site-footer { background: #0c1528; border-top: 1px solid #2e3b5a; color: #d5dae5; padding: 3rem 0 2rem; margin-top: 0; }
 .site-footer a { color: #fff; }
