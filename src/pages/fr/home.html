@@ -24,19 +24,23 @@ description: Senioren Launcher transforme un téléphone Android en gros boutons
     </div>
     <figure class="hero-visual" style="margin:0">
       <div>
-        <div class="phone" role="img" aria-label="Illustration de l'écran d'accueil de Senioren Launcher : une grande horloge, six grosses tuiles (Appeler, Messages, Caméra, Photos, Réveil, Agenda) et un bouton SOS rouge.">
+        <div class="phone" role="img" aria-label="Illustration de l'écran d'accueil de Senioren Launcher : une grande horloge avec la date, la pile et les notifications, six grosses tuiles (Appeler, Messages, Caméra, Photos, Médicaments, Radio) et un bouton rouge « SOS aide nécessaire ».">
           <div class="screen" aria-hidden="true">
-            <div class="clock">9 h 41</div>
-            <div class="date">vendredi 4 décembre</div>
-            <div class="tiles">
-              <div class="tile t-green"><span aria-hidden="true">📞</span>Appeler</div>
-              <div class="tile t-blue"><span class="badge">2</span><span aria-hidden="true">💬</span>Messages</div>
-              <div class="tile t-pink"><span aria-hidden="true">📷</span>Caméra</div>
-              <div class="tile t-amber"><span aria-hidden="true">🖼️</span>Photos</div>
-              <div class="tile t-orange"><span aria-hidden="true">⏰</span>Réveil</div>
-              <div class="tile t-teal"><span aria-hidden="true">📅</span>Agenda</div>
+            <div class="topbar">
+              <span class="status"><svg viewBox="0 0 26 14"><rect x="1" y="1" width="21" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="3.4" y="3.4" width="14" height="7.2" rx="1.6" fill="#4ade20"/><path d="M24.3 5v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 14 14" fill="#8d96a8"><rect x="1" y="8" width="2.6" height="5"/><rect x="5.7" y="5" width="2.6" height="8"/><rect x="10.4" y="1" width="2.6" height="12"/></svg></span>
+              <span class="now"><span class="clock">10:10</span><span class="date">mardi 29 décembre</span></span>
+              <span class="bell"><svg viewBox="0 0 24 24" fill="#9aa3b4"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></span>
             </div>
-            <div class="sos">SOS</div>
+            <div class="tiles">
+              <div class="tile t-green"><span>📞</span>Appeler</div>
+              <div class="tile t-blue"><span>💬</span>Messages</div>
+              <div class="tile t-pink"><span>📷</span>Caméra</div>
+              <div class="tile t-amber"><span>🖼️</span>Photos</div>
+              <div class="tile t-red"><span>💊</span>Médicaments</div>
+              <div class="tile t-purple"><span>📻</span>Radio</div>
+            </div>
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="sos"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2 4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5z"/><path d="M12 8v8M8 12h8" stroke="#d93434" stroke-width="2.6"/></svg>SOS aide nécessaire</div>
           </div>
         </div>
         <figcaption class="figcaption">Illustration de l'écran d'accueil</figcaption>
@@ -97,9 +101,9 @@ description: Senioren Launcher transforme un téléphone Android en gros boutons
         <div class="chat-head" aria-hidden="true">Téléphone de maman</div>
         <div aria-hidden="true">
           <p class="bubble out">#OÙ</p>
-          <p class="bubble in">📍 Position : maps.google.com/?q=45.501,-73.567</p>
+          <p class="bubble in">📍 Position: https://www.google.com/maps/search/?api=1&amp;query=45.501,-73.567</p>
           <p class="bubble out">#ÉTAT</p>
-          <p class="bubble in">🔋 Pile 78 % · 🔊 Volume 8/10 · 📶 Wi-Fi activé</p>
+          <p class="bubble in">📊 État:<br>🔋 78%<br>🔊 Volume: 8/10<br>🌙 Ne pas déranger: DÉSACTIVÉ</p>
         </div>
       </div>
       <figcaption class="figcaption">Illustration. L'application Nanny les envoie pour vous d'une seule touche.</figcaption>
