@@ -97,13 +97,19 @@ description: Senioren Launcher transforme un téléphone Android en gros boutons
       <p><a href="{{links.commands}}">Voir toutes les commandes à distance (en anglais)</a></p>
     </div>
     <figure style="margin:0">
-      <div class="chat" role="img" aria-label="Illustration d'une conversation par texto : la personne aidante demande la position et l'état du téléphone, et le téléphone de l'aîné répond avec un lien vers la carte et le niveau de la pile.">
-        <div class="chat-head" aria-hidden="true">Téléphone de maman</div>
-        <div aria-hidden="true">
-          <p class="bubble out">#OÙ</p>
-          <p class="bubble in">📍 Position: https://www.google.com/maps/search/?api=1&amp;query=45.501,-73.567</p>
-          <p class="bubble out">#ÉTAT</p>
-          <p class="bubble in">📊 État:<br>🔋 78%<br>🔊 Volume: 8/10<br>🌙 Ne pas déranger: DÉSACTIVÉ</p>
+      <div class="phone chat" role="img" aria-label="Illustration d'une conversation par texto sur le téléphone de la personne aidante, intitulée Téléphone de maman : #OÙ donne un lien vers la carte, #ÉTAT donne la pile, le volume et le mode Ne pas déranger, et #TROUVER fait sonner le téléphone.">
+        <div class="screen" aria-hidden="true">
+          <div class="chat-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="avatar">👵</span>Téléphone de maman</div>
+          <div class="messages">
+            <span class="chat-time">10:10</span>
+            <span class="bubble out">#OÙ</span>
+            <span class="bubble in">📍 Position: <u>https://www.google.com/maps/search/?api=1&amp;query=45.501,-73.567</u></span>
+            <span class="bubble out">#ÉTAT</span>
+            <span class="bubble in">📊 État:<br>🔋 78%<br>🔊 Volume: 8/10<br>🌙 Ne pas déranger: DÉSACTIVÉ</span>
+            <span class="bubble out">#TROUVER</span>
+            <span class="bubble in">✅ Recherche lancée : le téléphone sonne</span>
+          </div>
+          <div class="chat-box"><span>Message texte</span><svg width="20" height="20" viewBox="0 0 24 24" fill="#1c63c9"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg></div>
         </div>
       </div>
       <figcaption class="figcaption">Illustration. L'application Nanny les envoie pour vous d'une seule touche.</figcaption>

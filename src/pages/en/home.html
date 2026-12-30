@@ -97,13 +97,19 @@ description: Senioren Launcher turns an Android phone into big buttons, an SOS b
       <p><a href="{{links.commands}}">See all remote commands</a></p>
     </div>
     <figure style="margin:0">
-      <div class="chat" role="img" aria-label="Illustration of a text-message conversation: the caregiver asks for the location and status, and the senior's phone answers with a map link and the battery level.">
-        <div class="chat-head" aria-hidden="true">Mom's phone</div>
-        <div aria-hidden="true">
-          <p class="bubble out">#WHERE</p>
-          <p class="bubble in">📍 Location: https://www.google.com/maps/search/?api=1&amp;query=45.501,-73.567</p>
-          <p class="bubble out">#STATUS</p>
-          <p class="bubble in">📊 Status:<br>🔋 78%<br>🔊 Volume: 8/10<br>🌙 Do not disturb: OFF</p>
+      <div class="phone chat" role="img" aria-label="Illustration of a text-message conversation on the caregiver's phone, called Mom's phone: #WHERE is answered with a map link, #STATUS with the battery, volume and do-not-disturb setting, and #FIND makes the phone ring.">
+        <div class="screen" aria-hidden="true">
+          <div class="chat-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="avatar">👵</span>Mom's phone</div>
+          <div class="messages">
+            <span class="chat-time">10:10</span>
+            <span class="bubble out">#WHERE</span>
+            <span class="bubble in">📍 Location: <u>https://www.google.com/maps/search/?api=1&amp;query=45.501,-73.567</u></span>
+            <span class="bubble out">#STATUS</span>
+            <span class="bubble in">📊 Status:<br>🔋 78%<br>🔊 Volume: 8/10<br>🌙 Do not disturb: OFF</span>
+            <span class="bubble out">#FIND</span>
+            <span class="bubble in">✅ Search started: the phone is ringing</span>
+          </div>
+          <div class="chat-box"><span>Text message</span><svg width="20" height="20" viewBox="0 0 24 24" fill="#1c63c9"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg></div>
         </div>
       </div>
       <figcaption class="figcaption">Illustration. The Nanny app sends these for you with one tap.</figcaption>
