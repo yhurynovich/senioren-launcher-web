@@ -115,34 +115,38 @@ p { margin: 0 0 1em; }
   height: 100%; border-radius: 31px; background: #0f172a; color: #fff; container-type: inline-size;
   display: flex; flex-direction: column; justify-content: space-between; padding: 14px 11px 12px; overflow: hidden; line-height: 1.15;
 }
+/* --u is 1% of the screen's width; fixed sizes for browsers without container units. */
+.screen { --u: 2.58px; }
+@media (max-width: 860px) { .screen { --u: 2.08px; } }
+@supports (width: 1cqi) { .screen { --u: 1cqi; } }
 .topbar { display: flex; align-items: center; justify-content: space-between; }
 .status, .bell { display: flex; align-items: center; justify-content: center; background: #18233a; border: 1px solid #27324a; border-radius: 999px; }
-.status { gap: 1.5cqi; height: 12cqi; padding: 0 3cqi; }
-.status svg:first-child { width: 8.5cqi; } .status svg { width: 4.5cqi; }
-.bell { width: 16cqi; height: 16cqi; }
-.bell svg { width: 7.5cqi; }
+.status { gap: calc(1.5 * var(--u)); height: calc(12 * var(--u)); padding: 0 calc(3 * var(--u)); }
+.status svg { width: calc(4.5 * var(--u)); height: auto; } .status svg:first-child { width: calc(8.5 * var(--u)); }
+.bell { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.bell svg { width: calc(7.5 * var(--u)); height: auto; }
 .now { display: flex; flex-direction: column; align-items: center; }
-.clock { font-size: 12cqi; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+.clock { font-size: calc(12 * var(--u)); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
 .clock small { font-size: 0.42em; letter-spacing: 0; margin-left: 0.15em; }
-.date { font-size: 3.1cqi; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #60a5fa; white-space: nowrap; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3.3cqi; padding: 0 2cqi; }
+.date { font-size: calc(3.1 * var(--u)); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #60a5fa; white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: calc(3.3 * var(--u)); padding: 0 calc(2 * var(--u)); }
 .tile {
-  aspect-ratio: 1; border-radius: 11cqi; border: 1px solid rgb(255 255 255 / 15%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqi;
-  font-weight: 800; font-size: 4.7cqi; letter-spacing: 0.02em; text-transform: uppercase;
+  aspect-ratio: 1; border-radius: calc(11 * var(--u)); border: 1px solid rgb(255 255 255 / 15%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2.5 * var(--u));
+  font-weight: 800; font-size: calc(4.7 * var(--u)); letter-spacing: 0.02em; text-transform: uppercase;
 }
-.tile span { font-size: 14cqi; line-height: 1.1; text-shadow: 1px 2px 6px rgb(0 0 0 / 25%); }
+.tile span { font-size: calc(14 * var(--u)); line-height: 1.1; text-shadow: 1px 2px 6px rgb(0 0 0 / 25%); }
 .t-green { background: #369660; } .t-blue { background: #387be8; } .t-pink { background: #dc4592; }
 .t-amber { background: #e5940d; } .t-red { background: #cd2527; } .t-purple { background: #9b4fe9; }
-.dots { display: flex; align-items: center; justify-content: center; gap: 2cqi; }
-.dots i { width: 2cqi; height: 2cqi; border-radius: 50%; background: rgb(255 255 255 / 30%); }
-.dots i:first-child { width: 3cqi; height: 3cqi; background: #fff; }
+.dots { display: flex; align-items: center; justify-content: center; gap: calc(2 * var(--u)); }
+.dots i { width: calc(2 * var(--u)); height: calc(2 * var(--u)); border-radius: 50%; background: rgb(255 255 255 / 30%); }
+.dots i:first-child { width: calc(3 * var(--u)); height: calc(3 * var(--u)); background: #fff; }
 .sos {
-  display: flex; align-items: center; justify-content: center; gap: 2.5cqi; height: 18cqi;
+  display: flex; align-items: center; justify-content: center; gap: calc(2.5 * var(--u)); height: calc(18 * var(--u));
   background: linear-gradient(90deg, #ef4444, #991b1b); border: 1px solid rgb(255 255 255 / 20%); border-radius: 999px;
-  font-weight: 900; font-size: 5.6cqi; text-transform: uppercase; white-space: nowrap;
+  font-weight: 900; font-size: calc(5.6 * var(--u)); text-transform: uppercase; white-space: nowrap;
 }
-.sos svg { width: 8.5cqi; }
+.sos svg { width: calc(8.5 * var(--u)); height: auto; }
 .figcaption { text-align: center; font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; }
 
 /* ---------- text-message mockup ---------- */

@@ -3,10 +3,11 @@
 // Templates use:
 //   {{path.to.value}}        a value from the context (config, strings, page); unknown names fail the build
 //   {{url:pageId}}           the URL of a page in the current language
-//   {{asset:file}}           the URL of a file in src/assets
+//   {{asset:file}}           the URL of a file in src/assets, with ?v=<hash of its content>
 //   {{#if path}}…{{else}}…{{/if}}   shown when the value is not empty (not nested)
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -76,6 +77,14 @@ const lookup = (ctx, name, where) => {
   return v;
 };
 
+// Browsers keep a file for a while. The version changes with the content, so a new page never gets an old
+// stylesheet. Line endings don't count: Windows and the publishing server give the same version.
+const assetUrls = {};
+function assetUrl(file) {
+  return assetUrls[file] ??= `${base}/assets/${file}?v=${createHash('sha256')
+    .update(fs.readFileSync(path.join(src, 'assets', file), 'latin1').replaceAll('\r\n', '\n')).digest('hex').slice(0, 8)}`;
+}
+
 function render(tpl, ctx, where) {
   tpl = tpl.replace(/\{\{#if ([\w.]+)\}\}([\s\S]*?)(?:\{\{else\}\}([\s\S]*?))?\{\{\/if\}\}/g,
     (_, name, yes, no = '') => (lookup(ctx, name, where) ? yes : no));
@@ -85,7 +94,7 @@ function render(tpl, ctx, where) {
       if (!pages[ctx.lang][id]) throw new Error(`${where}: no page "${id}"`);
       return url(ctx.lang, id);
     }
-    if (expr.startsWith('asset:')) return `${base}/assets/${expr.slice(6)}`;
+    if (expr.startsWith('asset:')) return assetUrl(expr.slice(6));
     return String(lookup(ctx, expr, where));
   });
 }
